@@ -1,5 +1,5 @@
 <template>
-  <div class="works-page">
+  <div class="works-page vt-content">
     <div class="container">
       <!-- 移动端：保留改版前的分类 + 作品列表布局 -->
       <WorksLegacyMobile v-if="isMobile" :loading="pageLoading" />

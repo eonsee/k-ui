@@ -1,5 +1,5 @@
 <template>
-  <div class="home-page">
+  <div class="home-page vt-content">
     <div class="home-shell">
       <div class="home-grid">
         <!-- 左侧：个人资料 -->

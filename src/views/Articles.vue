@@ -1,5 +1,5 @@
 <template>
-  <div class="articles-page">
+  <div class="articles-page vt-content">
     <div class="container">
       <!-- 热力图 + 电子木鱼 -->
       <div class="top-section">

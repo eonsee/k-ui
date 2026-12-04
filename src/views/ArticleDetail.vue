@@ -50,7 +50,7 @@
     </aside>
 
     <!-- 中间：正文 -->
-    <main class="doc-main">
+    <main class="doc-main vt-content">
       <div class="doc-main-inner">
         <nav class="doc-breadcrumb" aria-label="面包屑">
           <router-link to="/">首页</router-link>
@@ -183,7 +183,7 @@
   </div>
 
   <!-- Loading -->
-  <div v-else-if="articleLoading" class="not-found">
+  <div v-else-if="articleLoading" class="not-found vt-content">
     <div class="container">
       <div class="loading-spinner"></div>
       <p>加载中...</p>
@@ -191,7 +191,7 @@
   </div>
 
   <!-- Not Found -->
-  <div v-else class="not-found">
+  <div v-else class="not-found vt-content">
     <div class="container">
       <FileQuestion :size="64" />
       <h2>文章不存在</h2>

@@ -1,5 +1,5 @@
 <template>
-  <div class="about-page" :class="{ 'has-bg': hoveredSpot }">
+  <div class="about-page vt-content" :class="{ 'has-bg': hoveredSpot }">
     <!-- Dynamic Background -->
     <transition name="bg-fade">
       <div v-if="hoveredSpot" class="page-dynamic-bg" :key="hoveredSpot.name">
