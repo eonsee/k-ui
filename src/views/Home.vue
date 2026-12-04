@@ -443,7 +443,7 @@ onUnmounted(() => {
 .home-grid {
   display: grid;
   gap: 48px;
-  padding: 56px 0 32px;
+  padding: 72px 0 32px;
 }
 
 /* ============ 左侧资料 ============ */
@@ -461,8 +461,8 @@ onUnmounted(() => {
 .avatar-hit {
   position: relative;
   display: block;
-  width: 112px;
-  height: 144px;
+  width: 128px;
+  height: 160px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -851,7 +851,7 @@ onUnmounted(() => {
 
 /* ============ 作品带 ============ */
 .works-band {
-  margin-top: 32px;
+  margin-top: 24px;
   border-top: 1px solid var(--border-color);
   padding-top: 24px;
 }
@@ -1007,8 +1007,8 @@ onUnmounted(() => {
 /* ============ 响应式 ============ */
 @media (max-width: 639px) {
   .avatar-hit {
-    width: 96px;
-    height: 112px;
+    width: 108px;
+    height: 128px;
   }
 
   .works-track {
@@ -1020,7 +1020,7 @@ onUnmounted(() => {
   .home-grid {
     grid-template-columns: 17rem minmax(0, 1fr);
     gap: 64px;
-    padding: 64px 0 16px;
+    padding: 72px 0 16px;
   }
 
   .profile-col {
@@ -1039,13 +1039,13 @@ onUnmounted(() => {
     display: flex;
     flex-direction: column;
     height: 100%;
-    padding-bottom: 8px;
+    padding-bottom: 24px;
   }
 
   .home-grid {
     flex: 1;
     min-height: 0;
-    padding-top: 44px;
+    padding-top: 64px;
   }
 
   .profile-col {
