@@ -136,6 +136,10 @@
         <main class="latest-col">
           <div class="latest-head">
             <h2 class="section-label">最新文章</h2>
+            <router-link to="/articles" class="latest-all">
+              查看全部
+              <ArrowRight :size="14" :stroke-width="1.8" aria-hidden="true" />
+            </router-link>
           </div>
 
           <div class="latest-scroll">
@@ -153,11 +157,6 @@
                 </router-link>
               </li>
             </ul>
-
-            <div class="latest-foot">
-              <span>共 {{ blogStore.allArticles.length }} 篇</span>
-              <router-link to="/articles" class="latest-all">查看全部 →</router-link>
-            </div>
           </div>
         </main>
       </div>
@@ -197,6 +196,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ArrowRight } from 'lucide-vue-next'
 import { useBlogStore } from '@/store'
 
 const blogStore = useBlogStore()
@@ -832,18 +832,14 @@ onUnmounted(() => {
   }
 }
 
-.latest-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-top: 8px;
-  font-size: 0.75rem;
-  color: var(--text-tertiary);
-}
-
 .latest-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  line-height: 1;
   color: var(--text-tertiary);
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 
