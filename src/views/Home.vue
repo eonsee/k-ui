@@ -11,7 +11,12 @@
               @pointerleave="stopAvatarEmojis"
               @click="onAvatarClick"
             >
-              <img src="/my.jpg" alt="oaken - 全栈开发工程师" class="avatar" />
+              <img
+                :src="profile.avatar || '/my.jpg'"
+                alt="oaken - 全栈开发工程师"
+                class="avatar"
+                @error="onAvatarError"
+              />
               <div class="avatar-ring"></div>
             </div>
             <!-- 悬停头像时连续冒出的微信 emoji -->
@@ -214,6 +219,14 @@ onMounted(async () => {
     worksLoading.value = false
   }
 })
+
+// 接口头像失效时回退到本地图片
+const onAvatarError = (event: Event) => {
+  const img = event.target as HTMLImageElement
+  if (img.dataset.fallback) return
+  img.dataset.fallback = '1'
+  img.src = '/my.jpg'
+}
 
 const profile = computed(() => blogStore.profileData)
 const currentYear = new Date().getFullYear()

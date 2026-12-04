@@ -18,7 +18,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, provide, computed, nextTick } from 'vue'
+import { ref, provide, computed, nextTick, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { theme as antdThemeFunc } from 'ant-design-vue'
 import { useBlogStore } from '@/store'
@@ -27,6 +27,11 @@ import Couplet from '@/components/common/Couplet.vue'
 
 const route = useRoute()
 const blogStore = useBlogStore()
+
+// 个人信息各页面共用，进入应用时统一从接口拉取
+onMounted(() => {
+  blogStore.fetchProfile()
+})
 
 const getInitialTheme = () => {
   try {

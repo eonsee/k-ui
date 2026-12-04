@@ -66,16 +66,20 @@
     </nav>
 
     <div class="mobile-menu-footer">
-      <a href="mailto:info@mayekun.com" class="mobile-menu-email">info@mayekun.com</a>
+      <a :href="`mailto:${contactEmail}`" class="mobile-menu-email">{{ contactEmail }}</a>
       <span class="mobile-menu-tagline">每一步，都算数</span>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, inject, onMounted, onUnmounted, watch } from 'vue'
+import { ref, computed, inject, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { Sun, Moon, Menu, X } from 'lucide-vue-next'
+import { useBlogStore } from '@/store'
+
+const blogStore = useBlogStore()
+const contactEmail = computed(() => blogStore.profileData.email || 'info@mayekun.com')
 
 const { isDark, toggleTheme } = inject('theme') as {
   isDark: { value: boolean }
