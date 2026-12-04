@@ -11,7 +11,6 @@
       >
         <router-view />
       </main>
-      <AppFooter />
       <!-- 对联 - 暂时关闭 -->
       <!-- <Couplet v-if="showCouplet" /> -->
     </div>
@@ -24,7 +23,6 @@ import { useRoute } from 'vue-router'
 import { theme as antdThemeFunc } from 'ant-design-vue'
 import { useBlogStore } from '@/store'
 import AppHeader from '@/components/layout/AppHeader.vue'
-import AppFooter from '@/components/layout/AppFooter.vue'
 import Couplet from '@/components/common/Couplet.vue'
 
 const route = useRoute()
@@ -150,6 +148,12 @@ provide('theme', { isDark, toggleTheme })
 .main-content {
   flex: 1;
   padding-top: 64px;
+  view-transition-name: page-content;
+}
+
+/* 主题切换走根节点的圆形扩散，主内容不参与独立快照 */
+html.theme-switching .main-content {
+  view-transition-name: none;
 }
 
 /* 首页 Hero 延伸到导航栏下方，让透明导航浮在内容之上 */
@@ -165,6 +169,100 @@ provide('theme', { isDark, toggleTheme })
 
 .main-content--fill > .works-page {
   flex: 1 0 auto;
+}
+
+/* 文章页左侧目录树和右侧 TOC 不参与页面过渡：参考 nimbus，切换文章时侧栏保持静止，只有正文淡入淡出 */
+html.route-transition .doc-sidebar {
+  view-transition-name: doc-sidebar;
+}
+
+html.route-transition .doc-toc {
+  view-transition-name: doc-toc;
+}
+
+html.route-transition::view-transition-group(doc-sidebar),
+html.route-transition::view-transition-group(doc-toc) {
+  animation: none;
+}
+
+html.route-transition::view-transition-old(doc-sidebar),
+html.route-transition::view-transition-new(doc-sidebar),
+html.route-transition::view-transition-old(doc-toc),
+html.route-transition::view-transition-new(doc-toc) {
+  animation: none;
+}
+
+/* 路由切换：参考 docs.fios.top，内容轻微缩放归位 + 4px 上移淡入 */
+html.route-transition {
+  /* 切换文章时路由会复位滚动，这里不要平滑滚动，避免过渡时整页滚动造成晃动 */
+  scroll-behavior: auto;
+}
+
+html.route-transition::view-transition-group(page-content) {
+  /* 关闭浏览器默认 morph：滚动较深时它会带动整页快照滑动，看起来像屏幕晃动 */
+  animation: none;
+}
+
+html.route-transition::view-transition-old(page-content) {
+  /* 以当前可视区域中心为缩放原点，避免滚动较深时快照缩放带动画面位移 */
+  transform-origin: 50% var(--vt-old-origin-y, 50%);
+  animation: page-fade-out 0.2s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+html.route-transition::view-transition-new(page-content) {
+  transform-origin: 50% var(--vt-new-origin-y, 50%);
+  animation: page-fade-in 0.2s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes page-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 首页 ↔ 文章：保留 fios 那种轻微缩放归位的效果；文章之间切换保持纯淡入淡出 */
+html.route-transition.route-scale::view-transition-old(page-content) {
+  animation-name: page-zoom-out;
+}
+
+html.route-transition.route-scale::view-transition-new(page-content) {
+  animation-name: page-zoom-in;
+}
+
+@keyframes page-zoom-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.025);
+  }
+}
+
+@keyframes page-zoom-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .fade-enter-active,

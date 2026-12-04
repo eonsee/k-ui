@@ -4,10 +4,8 @@
     :class="{ 'header-scrolled': isScrolled, 'header-menu-open': isMobileMenuOpen }"
   >
     <div class="container header-container">
-      <router-link to="/" class="logo" aria-label="马业坤 — 首页">
-        <span class="logo-mark" aria-hidden="true">
-          <span class="logo-paren">(</span>O<span class="logo-paren">)</span>
-        </span>
+      <router-link to="/" class="logo" aria-label="oaken — 首页">
+        <span class="logo-word">oaken</span>
       </router-link>
 
       <nav class="nav-menu" aria-label="主导航">
@@ -28,22 +26,9 @@
           @click="toggleTheme($event)"
           :title="isDark ? '切换到亮色模式' : '切换到暗色模式'"
         >
-          <Sun v-if="isDark" :size="20" :stroke-width="1.6" />
-          <Moon v-else :size="20" :stroke-width="1.6" />
+          <Moon v-if="isDark" :size="20" :stroke-width="1.6" />
+          <Sun v-else :size="20" :stroke-width="1.6" />
         </button>
-
-        <a
-          href="https://github.com/eonsee"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="github-link"
-          aria-label="GitHub"
-          title="GitHub"
-        >
-          <svg class="github-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
-          </svg>
-        </a>
 
         <button
           class="mobile-menu-btn"
@@ -191,20 +176,14 @@ onUnmounted(() => {
   align-items: center;
 }
 
-.logo-mark {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--text-primary);
-  opacity: 0.45;
-}
-
-.logo-paren {
+.logo-word {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-style: italic;
   font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
 }
 
 .nav-menu {
@@ -274,7 +253,6 @@ onUnmounted(() => {
 
 /* 图标按钮悬停：与导航菜单项一致的圆形气泡 */
 .theme-toggle,
-.github-link,
 .mobile-menu-btn {
   display: flex;
   align-items: center;
@@ -290,7 +268,6 @@ onUnmounted(() => {
 
 @media (hover: hover) and (pointer: fine) {
   .theme-toggle:hover,
-  .github-link:hover,
   .mobile-menu-btn:hover {
     background: rgba(15, 23, 42, 0.06);
     color: var(--text-primary);
@@ -299,7 +276,6 @@ onUnmounted(() => {
 }
 
 [data-theme='dark'] .theme-toggle:hover,
-[data-theme='dark'] .github-link:hover,
 [data-theme='dark'] .mobile-menu-btn:hover {
   background: rgba(248, 250, 252, 0.08);
 }
@@ -307,7 +283,6 @@ onUnmounted(() => {
 /* 触摸设备：按下时给即时反馈，松手即恢复，不做残留 */
 @media (hover: none) {
   .theme-toggle:active,
-  .github-link:active,
   .mobile-menu-btn:active {
     background: rgba(15, 23, 42, 0.06);
     color: var(--text-primary);
@@ -315,15 +290,9 @@ onUnmounted(() => {
   }
 
   [data-theme='dark'] .theme-toggle:active,
-  [data-theme='dark'] .github-link:active,
   [data-theme='dark'] .mobile-menu-btn:active {
     background: rgba(248, 250, 252, 0.08);
   }
-}
-
-.github-icon {
-  width: 19px;
-  height: 19px;
 }
 
 .mobile-menu-btn {
@@ -433,10 +402,6 @@ onUnmounted(() => {
 
   .mobile-menu {
     display: flex;
-  }
-
-  .logo-mark {
-    font-size: 21px;
   }
 }
 </style>
