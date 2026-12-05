@@ -308,20 +308,11 @@ onMounted(() => {
   aspect-ratio: 1;
   border-radius: 2px;
   cursor: pointer;
-  transition: transform var(--transition-fast);
-}
-
-.heatmap-day:hover {
-  transform: scale(1.4);
 }
 
 .heatmap-day.empty {
   background: transparent;
   cursor: default;
-}
-
-.heatmap-day.empty:hover {
-  transform: none;
 }
 
 /* 无活动格子 - 统一颜色 */
