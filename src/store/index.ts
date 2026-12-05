@@ -74,11 +74,25 @@ function voToArticle(vo: ArticleVO, categoryMap: Map<number, string>): Article {
   }
 }
 
+// 后端可能把上传文件存成内网 / 本机地址，线上不可访问，图片直接回退
+const UNREACHABLE_IMAGE_HOST =
+  /^https?:\/\/(?:localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|172\.(?:1[6-9]|2\d|3[01])\.\d+\.\d+|192\.168\.\d+\.\d+)(?::\d+)?\//i
+
+function resolveImageUrl(url: string | undefined | null, fallback = ''): string {
+  if (!url) return fallback
+  if (UNREACHABLE_IMAGE_HOST.test(url)) return fallback
+  return resolveUrl(url)
+}
+
 // 后端 VO 转前端 Profile 类型
-function voToProfile(vo: ProfileVO, currentSkills: Profile['skills']): Profile {
+function voToProfile(
+  vo: ProfileVO,
+  currentSkills: Profile['skills'],
+  fallbackAvatar: string
+): Profile {
   return {
     name: vo.name || '',
-    avatar: resolveUrl(vo.avatar),
+    avatar: resolveImageUrl(vo.avatar, fallbackAvatar),
     bio: vo.bio || '',
     title: vo.title || '',
     location: vo.location || '',
@@ -220,7 +234,11 @@ export const useBlogStore = defineStore('blog', () => {
     try {
       const vo = await profileApi.getDetail(id)
       if (vo) {
-        profileData.value = voToProfile(vo, profileData.value.skills)
+        profileData.value = voToProfile(
+          vo,
+          profileData.value.skills,
+          profileData.value.avatar
+        )
       }
     } catch (e) {
       console.warn('[Store] 个人信息接口请求失败，使用本地数据', e)
